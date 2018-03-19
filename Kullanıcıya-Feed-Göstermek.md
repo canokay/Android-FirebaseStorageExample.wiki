@@ -95,3 +95,40 @@ daha sonra return'ü customView'a bağlayın.
        
         return customView;
 ``` 
+
+***
+
+## Verileri Firebaseden Çekmek
+
+### getDataFromFirebase() Metodu
+``` java
+ protected void getDataFromFirebase() {
+
+        DatabaseReference newReference = firebaseDatabase.getReference("Posts");
+        newReference.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(DataSnapshot dataSnapshot) {
+
+                for (DataSnapshot ds : dataSnapshot.getChildren()) {
+
+                    HashMap<String, String> hashMap = (HashMap<String, String>) ds.getValue();
+                    useremailsFromFB.add(hashMap.get("useremail"));
+                    userimageFromFB.add(hashMap.get("downloadurl"));
+                    usercommentFromFB.add(hashMap.get("comment"));
+                    adapter.notifyDataSetChanged();
+                }
+            }
+``` 
+``` java
+ for (DataSnapshot ds : dataSnapshot.getChildren()) {
+
+                    HashMap<String, String> hashMap = (HashMap<String, String>) ds.getValue();
+                    useremailsFromFB.add(hashMap.get("useremail"));
+                    userimageFromFB.add(hashMap.get("downloadurl"));
+                    usercommentFromFB.add(hashMap.get("comment"));
+                    adapter.notifyDataSetChanged();
+                }
+``` java
+
+Yukarıdaki for döngüsü Firebasedeki datalar kadar döner.
+HashMAp ile string datalar gelir.
